@@ -31,7 +31,7 @@ class TrailView @JvmOverloads constructor(
     private val basePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = dp(2f)
-        color = 0xFF2E2C34.toInt()
+        color = 0xFF3A3742.toInt()
         strokeCap = Paint.Cap.ROUND
         pathEffect = DashPathEffect(floatArrayOf(dp(1.6f), dp(7f)), 0f)
     }
@@ -66,7 +66,7 @@ class TrailView @JvmOverloads constructor(
             cubicTo(242f, 66f, 254f, 40f, 286f, 36f)
             cubicTo(304f, 34f, 314f, 26f, 324f, 18f)
         }
-        val pad = dp(10f)
+        val pad = dp(16f)
         val m = Matrix()
         m.setScale((w - pad * 2) / 336f, (h - pad * 2) / 168f)
         m.postTranslate(pad, pad)
@@ -112,10 +112,12 @@ class TrailView @JvmOverloads constructor(
         measure.getSegment(0f, len * p, segment, true)
         canvas.drawPath(segment, fillPaint)
 
-        val pos = FloatArray(2)
-        measure.getPosTan(len * p, pos, null)
-        canvas.drawCircle(pos[0], pos[1], dp(10f), haloPaint)
-        canvas.drawCircle(pos[0], pos[1], dp(3.6f), dotPaint)
+        if (p > 0.015f) {
+            val pos = FloatArray(2)
+            measure.getPosTan(len * p, pos, null)
+            canvas.drawCircle(pos[0], pos[1], dp(9f), haloPaint)
+            canvas.drawCircle(pos[0], pos[1], dp(3.6f), dotPaint)
+        }
 
         val end = FloatArray(2)
         measure.getPosTan(len, end, null)

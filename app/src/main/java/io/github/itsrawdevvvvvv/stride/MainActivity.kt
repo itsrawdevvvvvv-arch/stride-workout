@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         buildTabs()
         select(0, true)
+        CrashReport.showIfAny(this)
         WaterScheduler.schedule(this)
         maybeAskNotifications()
     }

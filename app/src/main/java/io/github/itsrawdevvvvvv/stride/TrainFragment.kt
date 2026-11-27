@@ -68,20 +68,28 @@ class TrainFragment : Fragment(R.layout.fragment_train) {
                 .setStartDelay((i * 55).toLong()).setDuration(320).start()
             i++
         }
-        applyDepth()
+        bb.root.post { applyDepth() }
     }
 
+    /** Cards recede with distance from the middle of the screen. Safe before layout. */
     private fun applyDepth() {
         val bb = _b ?: return
         val sv = bb.root
-        val mid = sv.scrollY + sv.height / 2f
+        val h = sv.height
+        if (h <= 0 || bb.exList.childCount == 0) return
+        val mid = sv.scrollY + h / 2f
         var i = 0
         while (i < bb.exList.childCount) {
             val c = bb.exList.getChildAt(i)
-            val d = Math.abs((c.top + c.height / 2f) - mid) / (sv.height * 0.85f)
-            val k = d.coerceIn(0f, 1f)
-            c.scaleX = 1f - k * 0.05f
-            c.scaleY = 1f - k * 0.05f
+            if (c.height > 0) {
+                val d = Math.abs((c.top + c.height / 2f) - mid) / (h * 0.85f)
+                val k = if (d.isNaN()) 0f else d.coerceIn(0f, 1f)
+                val scale = 1f - k * 0.05f
+                if (!scale.isNaN()) {
+                    c.scaleX = scale
+                    c.scaleY = scale
+                }
+            }
             i++
         }
     }
