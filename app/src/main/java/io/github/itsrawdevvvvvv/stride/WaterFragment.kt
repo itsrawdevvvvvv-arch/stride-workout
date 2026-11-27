@@ -6,6 +6,7 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import io.github.itsrawdevvvvvv.stride.databinding.FragmentWaterBinding
+import io.github.itsrawdevvvvvv.stride.views.BottleView
 import java.util.Locale
 
 class WaterFragment : Fragment(R.layout.fragment_water) {

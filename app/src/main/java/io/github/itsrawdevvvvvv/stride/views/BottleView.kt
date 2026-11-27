@@ -34,7 +34,7 @@ class BottleView @JvmOverloads constructor(
     private val surface = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = dp(1.2f)
-        color = 0xB3FFFFFF
+        color = 0xB3FFFFFF.toInt()
     }
     private val mark = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE

@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import androidx.fragment.app.Fragment
 import io.github.itsrawdevvvvvv.stride.databinding.FragmentStatsBinding
+import io.github.itsrawdevvvvvv.stride.views.BarsView
 import io.github.itsrawdevvvvvv.stride.databinding.RowExerciseBinding
 import java.util.Locale
 

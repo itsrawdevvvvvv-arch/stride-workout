@@ -13,6 +13,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import io.github.itsrawdevvvvvv.stride.databinding.ActivitySessionBinding
+import io.github.itsrawdevvvvvv.stride.views.BlobView
 import java.util.Locale
 
 class SessionActivity : AppCompatActivity() {
