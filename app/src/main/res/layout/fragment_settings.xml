@@ -458,7 +458,7 @@
             android:paddingTop="26dp"
             android:paddingBottom="10dp"
             android:gravity="center"
-            android:text="Stride · 1.0"
+            android:text="Stride · 1.1"
             android:textAllCaps="true"
             android:textColor="#4B4852"
             android:textSize="9sp" />
