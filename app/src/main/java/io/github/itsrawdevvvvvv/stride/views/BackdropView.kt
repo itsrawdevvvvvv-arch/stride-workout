@@ -80,10 +80,16 @@ class BackdropView @JvmOverloads constructor(
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
 
-        val a = (t * Math.PI * 2).toFloat()
-        draw(canvas, aPaint, w * (0.26f + 0.06f * Math.sin(a)), h * (0.16f + 0.05f * Math.cos(a)))
-        draw(canvas, bPaint, w * (0.86f + 0.05f * Math.cos(a * 0.8f)), h * (0.48f + 0.06f * Math.sin(a * 0.7f)))
-        draw(canvas, cPaint, w * (0.30f + 0.07f * Math.sin(a * 0.6f + 2f)), h * (0.88f + 0.04f * Math.cos(a * 0.9f)))
+        val a = t.toDouble() * Math.PI * 2.0
+        draw(canvas, aPaint,
+            (w * (0.26 + 0.06 * Math.sin(a))).toFloat(),
+            (h * (0.16 + 0.05 * Math.cos(a))).toFloat())
+        draw(canvas, bPaint,
+            (w * (0.86 + 0.05 * Math.cos(a * 0.8))).toFloat(),
+            (h * (0.48 + 0.06 * Math.sin(a * 0.7))).toFloat())
+        draw(canvas, cPaint,
+            (w * (0.30 + 0.07 * Math.sin(a * 0.6 + 2.0))).toFloat(),
+            (h * (0.88 + 0.04 * Math.cos(a * 0.9))).toFloat())
 
         grainPaint.alpha = 26
         canvas.drawRect(0f, 0f, w, h, grainPaint)
