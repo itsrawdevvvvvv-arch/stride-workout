@@ -15,16 +15,20 @@
         android:layout_height="match_parent" />
 
     <View
+        android:id="@+id/edgeTop"
         android:layout_width="match_parent"
         android:layout_height="76dp"
         android:layout_gravity="top"
-        android:background="@drawable/bg_scrim_top" />
+        android:alpha="0"
+        android:background="@drawable/bg_edge_top" />
 
     <View
+        android:id="@+id/edgeBot"
         android:layout_width="match_parent"
-        android:layout_height="170dp"
+        android:layout_height="150dp"
         android:layout_gravity="bottom"
-        android:background="@drawable/bg_scrim_bottom" />
+        android:alpha="0"
+        android:background="@drawable/bg_edge_bottom" />
 
     <LinearLayout
         android:id="@+id/tabhost"

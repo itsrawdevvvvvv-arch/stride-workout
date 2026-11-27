@@ -50,13 +50,38 @@ class BottleView @JvmOverloads constructor(
         super.onSizeChanged(w, h, oldw, oldh)
         body.set(dp(20f), h * 0.30f, w - dp(20f), h - dp(4f))
         clip.reset()
-        clip.addRoundRect(body, dp(22f), dp(22f), Path.Direction.CW)
+        buildBody(clip, w, h)
         water.shader = LinearGradient(
             body.left, body.top, body.left, body.bottom,
             intArrayOf(0xFFE4EDF3.toInt(), 0xFFA9BECC.toInt()),
             null, Shader.TileMode.CLAMP
         )
         startWave()
+    }
+
+    /** Bottle silhouette: neck, rounded shoulders, straight body, rounded base. */
+    private fun buildBody(p: Path, w: Float, h: Float) {
+        val cx = w / 2f
+        val nw = w * 0.085f
+        val bw = w * 0.34f
+        val neckTop = h * 0.06f
+        val neckBot = h * 0.30f
+        val bodyTop = h * 0.40f
+        val bodyBot = h * 0.985f
+        val r = w * 0.13f
+
+        p.reset()
+        p.moveTo(cx - nw, neckTop)
+        p.lineTo(cx - nw, neckBot)
+        p.quadTo(cx - nw, bodyTop, cx - bw, bodyTop + (bodyBot - bodyTop) * 0.10f)
+        p.lineTo(cx - bw, bodyBot - r)
+        p.quadTo(cx - bw, bodyBot, cx - bw + r, bodyBot)
+        p.lineTo(cx + bw - r, bodyBot)
+        p.quadTo(cx + bw, bodyBot, cx + bw, bodyBot - r)
+        p.lineTo(cx + bw, bodyTop + (bodyBot - bodyTop) * 0.10f)
+        p.quadTo(cx + bw, bodyTop, cx + nw, neckBot)
+        p.lineTo(cx + nw, neckTop)
+        p.close()
     }
 
     private fun startWave() {
@@ -102,12 +127,10 @@ class BottleView @JvmOverloads constructor(
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
 
-        // cap + neck
-        val capRect = RectF(w * 0.40f, dp(2f), w * 0.60f, dp(13f))
+        // cap
+        val capRect = RectF(w * 0.415f, dp(2f), w * 0.585f, dp(13f))
         canvas.drawRoundRect(capRect, dp(5f), dp(5f), bodyFill)
         canvas.drawRoundRect(capRect, dp(5f), dp(5f), glass)
-        val neck = RectF(w * 0.42f, dp(13f), w * 0.58f, h * 0.31f)
-        canvas.drawRect(neck, glass)
 
         // liquid
         canvas.save()
@@ -133,7 +156,7 @@ class BottleView @JvmOverloads constructor(
         canvas.restore()
 
         // bottle outline on top
-        canvas.drawRoundRect(body, dp(22f), dp(22f), glass)
+        canvas.drawPath(clip, glass)
 
         // graduations
         var k = 1
