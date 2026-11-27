@@ -5,10 +5,26 @@
     android:layout_height="match_parent"
     android:background="@color/bg">
 
+    <io.github.itsrawdevvvvvv.stride.views.BackdropView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
     <FrameLayout
         android:id="@+id/container"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_scrim_top" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="170dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_scrim_bottom" />
 
     <LinearLayout
         android:id="@+id/tabhost"

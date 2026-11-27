@@ -13,7 +13,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import io.github.itsrawdevvvvvv.stride.databinding.ActivitySessionBinding
-import io.github.itsrawdevvvvvv.stride.views.BlobView
+import io.github.itsrawdevvvvvv.stride.views.HoldPill
+import io.github.itsrawdevvvvvv.stride.views.RestRingView
 import java.util.Locale
 
 class SessionActivity : AppCompatActivity() {
@@ -23,6 +24,7 @@ class SessionActivity : AppCompatActivity() {
     private var restLeft = 0
     private var restTotal = 1
     private var resting = false
+    private var paused = false
     private var tone: ToneGenerator? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,6 +39,9 @@ class SessionActivity : AppCompatActivity() {
         b.btnEnd.setOnClickListener { endWorkout() }
         b.btnSkip.setOnClickListener { skipExercise() }
         b.btnSkipRest.setOnClickListener { stopRest() }
+        b.btnCancelRest.setOnClickListener { stopRest() }
+        b.btnPause.setOnClickListener { togglePause() }
+        b.restRing.setRingColor(Accents.color(Store.accent))
         b.btnAddRest.setOnClickListener {
             restLeft += 15
             restTotal += 15
@@ -50,7 +55,7 @@ class SessionActivity : AppCompatActivity() {
 
     private val ticker = object : Runnable {
         override fun run() {
-            if (resting) {
+            if (resting && !paused) {
                 restLeft--
                 if (restLeft <= 0) {
                     stopRest()
@@ -198,18 +203,14 @@ class SessionActivity : AppCompatActivity() {
         card.addView(head)
 
         if (isCur) {
-            val btn = TextView(this)
-            btn.text = "Log set"
-            btn.textSize = 13f
-            btn.gravity = Gravity.CENTER
-            btn.setTextColor(0xFFF2EDE3.toInt())
-            btn.setBackgroundResource(R.drawable.bg_pill_ink)
-            btn.isClickable = true
-            val blp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48))
+            val hold = HoldPill(this)
+            hold.label = "Hold to log"
+            hold.accent = Accents.color(Store.accent)
+            hold.onComplete = { logSet() }
+            val blp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(50))
             blp.topMargin = dp(13)
-            btn.layoutParams = blp
-            btn.setOnClickListener { logSet() }
-            card.addView(btn)
+            hold.layoutParams = blp
+            card.addView(hold)
         }
         return card
     }
@@ -313,16 +314,26 @@ class SessionActivity : AppCompatActivity() {
         restTotal = sec.coerceAtLeast(1)
         restLeft = sec
         resting = true
+        paused = false
         b.restOverlay.visibility = View.VISIBLE
+        b.btnPause.setImageResource(R.drawable.ic_pause)
+        b.restState.text = "Rest"
+        b.restRing.setRingColor(Accents.color(Store.accent))
         val name = Store.exercises.getOrNull(Store.sessionIndex)?.name ?: ""
         b.restLabel.text = "REST · ${name.uppercase(Locale.US)}"
         paintRest()
     }
 
+    private fun togglePause() {
+        paused = !paused
+        b.btnPause.setImageResource(if (paused) R.drawable.ic_play else R.drawable.ic_pause)
+        b.restState.text = if (paused) "Paused" else "Rest"
+    }
+
     private fun paintRest() {
-        b.restNum.text = restLeft.toString()
-        b.blob.setProgress(restLeft.toFloat() / restTotal.toFloat())
-        b.blob.setHot(restLeft <= 5)
+        b.restNum.text = String.format(Locale.US, "%02d:%02d", restLeft / 60, restLeft % 60)
+        b.restRing.setProgress(restLeft.toFloat() / restTotal.toFloat())
+        if (restLeft <= 5) b.restState.setTextColor(Accents.color(Store.accent)) else b.restState.setTextColor(0xFF77737D.toInt())
     }
 
     private fun stopRest() {

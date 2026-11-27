@@ -1,12 +1,24 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
 
+// Signing: env vars (CI secret) win, otherwise the committed key in app/signing is used.
+val signProps = Properties()
+val signPropsFile = file("signing/signing.properties")
+if (signPropsFile.exists()) signPropsFile.inputStream().use { signProps.load(it) }
+
 val ksPath = System.getenv("STRIDE_KEYSTORE").orEmpty()
+    .ifEmpty { signProps.getProperty("storeFile").orEmpty() }
 val ksPass = System.getenv("STRIDE_KEYSTORE_PASSWORD").orEmpty()
-val ksAlias = System.getenv("STRIDE_KEY_ALIAS").orEmpty().ifEmpty { "stride" }
-val ksReady = ksPath.isNotEmpty() && ksPass.isNotEmpty() && file(ksPath).exists()
+    .ifEmpty { signProps.getProperty("storePassword").orEmpty() }
+val ksAlias = System.getenv("STRIDE_KEY_ALIAS").orEmpty()
+    .ifEmpty { signProps.getProperty("keyAlias").orEmpty() }
+    .ifEmpty { "stride" }
+val ksFile = if (ksPath.isEmpty()) null else file(ksPath)
+val ksReady = ksFile != null && ksFile.exists() && ksPass.isNotEmpty()
 
 android {
     namespace = "io.github.itsrawdevvvvvv.stride"
@@ -24,7 +36,7 @@ android {
     signingConfigs {
         if (ksReady) {
             create("release") {
-                storeFile = file(ksPath)
+                storeFile = ksFile
                 storePassword = ksPass
                 keyAlias = ksAlias
                 keyPassword = ksPass

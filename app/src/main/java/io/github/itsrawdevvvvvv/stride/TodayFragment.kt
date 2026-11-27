@@ -41,7 +41,7 @@ class TodayFragment : Fragment(R.layout.fragment_today) {
             Store.startSession()
             startActivity(Intent(requireContext(), SessionActivity::class.java))
         }
-        refresh(false)
+        refresh(true)
     }
 
     override fun onResume() {

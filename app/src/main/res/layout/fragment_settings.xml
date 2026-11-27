@@ -48,11 +48,12 @@
 
             <ImageView
                 android:id="@+id/avatar"
-                android:layout_width="62dp"
-                android:layout_height="62dp"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
                 android:background="@drawable/bg_avatar"
+                android:clipToOutline="true"
                 android:contentDescription="@string/app_name"
-                android:padding="18dp"
+                android:padding="20dp"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_camera"
                 android:tint="#8B8792" />

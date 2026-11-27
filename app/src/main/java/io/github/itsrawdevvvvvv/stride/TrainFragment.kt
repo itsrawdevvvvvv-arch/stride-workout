@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.ScrollView
 import androidx.fragment.app.Fragment
 import io.github.itsrawdevvvvvv.stride.databinding.FragmentTrainBinding
 import io.github.itsrawdevvvvvv.stride.databinding.RowExerciseBinding
@@ -22,6 +23,7 @@ class TrainFragment : Fragment(R.layout.fragment_train) {
             Store.startSession()
             startActivity(Intent(requireContext(), SessionActivity::class.java))
         }
+        (view as? ScrollView)?.setOnScrollChangeListener { _, _, _, _, _ -> applyDepth() }
         build()
     }
 
@@ -59,7 +61,27 @@ class TrainFragment : Fragment(R.layout.fragment_train) {
             row.rowName.text = e.name
             row.rowMeta.text = meta(e)
             row.root.setOnClickListener { openSheet(e.id) }
+            row.root.alpha = 0f
+            row.root.translationY = 18f * resources.displayMetrics.density
             bb.exList.addView(row.root)
+            row.root.animate().alpha(1f).translationY(0f)
+                .setStartDelay((i * 55).toLong()).setDuration(320).start()
+            i++
+        }
+        applyDepth()
+    }
+
+    private fun applyDepth() {
+        val bb = _b ?: return
+        val sv = bb.root
+        val mid = sv.scrollY + sv.height / 2f
+        var i = 0
+        while (i < bb.exList.childCount) {
+            val c = bb.exList.getChildAt(i)
+            val d = Math.abs((c.top + c.height / 2f) - mid) / (sv.height * 0.85f)
+            val k = d.coerceIn(0f, 1f)
+            c.scaleX = 1f - k * 0.05f
+            c.scaleY = 1f - k * 0.05f
             i++
         }
     }
