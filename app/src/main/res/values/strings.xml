@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stride</string>
+    <string name="today">Today</string>
+    <string name="train">Train</string>
+    <string name="water">Water</string>
+    <string name="stats">Stats</string>
+    <string name="settings">Settings</string>
+    <string name="step_channel">Step counter</string>
+    <string name="water_channel">Hydration</string>
+    <string name="notif_steps">Stride is counting your steps</string>
+    <string name="notif_water_title">Time for water</string>
+    <string name="notif_water_body">A glass of water keeps the session going.</string>
+    <string name="permission_needed">Motion permission is needed to count steps.</string>
+    <string name="no_sensor">This phone has no step counter sensor.</string>
+</resources>

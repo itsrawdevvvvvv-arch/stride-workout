@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#151419</color>
+    <color name="bg2">#1D1C22</color>
+    <color name="cream">#F1ECE2</color>
+    <color name="cream2">#E3DCCD</color>
+    <color name="ink">#1B191E</color>
+    <color name="text">#F4F1EC</color>
+    <color name="dim">#77737D</color>
+    <color name="dim2">#9A948A</color>
+    <color name="mauve">#D8B9C4</color>
+    <color name="water">#AFC0CE</color>
+    <color name="hair">#14FFFFFF</color>
+    <color name="hair2">#1AFFFFFF</color>
+    <color name="ink_hair">#17201B19</color>
+    <color name="danger">#E7A9A2</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
