@@ -180,7 +180,8 @@ class MainActivity : AppCompatActivity() {
     /** Fades the top and bottom edges only while there is content to scroll to. */
     private fun updateEdges(sv: ScrollView) {
         val y = sv.scrollY
-        val range = (sv.computeVerticalScrollRange() - sv.height).coerceAtLeast(1)
+        val content = sv.getChildAt(0)?.height ?: sv.height
+        val range = (content - sv.height).coerceAtLeast(1)
         binding.edgeTop.alpha = (y / 64f).coerceIn(0f, 1f)
         binding.edgeBot.alpha = ((range - y).toFloat() / 64f).coerceIn(0f, 1f)
     }

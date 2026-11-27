@@ -50,7 +50,7 @@ class BottleView @JvmOverloads constructor(
         super.onSizeChanged(w, h, oldw, oldh)
         body.set(dp(20f), h * 0.30f, w - dp(20f), h - dp(4f))
         clip.reset()
-        buildBody(clip, w, h)
+        buildBody(clip, w.toFloat(), h.toFloat())
         water.shader = LinearGradient(
             body.left, body.top, body.left, body.bottom,
             intArrayOf(0xFFE4EDF3.toInt(), 0xFFA9BECC.toInt()),
