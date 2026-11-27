@@ -70,7 +70,7 @@
                 android:layout_marginTop="5dp"
                 android:text="Daily average this week" />
 
-            <io.github.itsrawdevvvv.stride.views.BarsView
+            <io.github.itsrawdevvvvvv.stride.views.BarsView
                 android:id="@+id/bars"
                 android:layout_width="match_parent"
                 android:layout_height="118dp"
