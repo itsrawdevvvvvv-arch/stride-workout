@@ -13,16 +13,14 @@ class BarsView @JvmOverloads constructor(
     attrs: AttributeSet? = null
 ) : View(context, attrs) {
 
-    var values: IntArray = IntArray(0)
-        set(v) {
-            field = v
-            invalidate()
-        }
-    var labels: Array<String> = arrayOf()
-        set(v) {
-            field = v
-            invalidate()
-        }
+    private var values: IntArray = IntArray(0)
+    private var labels: Array<String> = arrayOf()
+
+    fun setData(v: IntArray, l: Array<String>) {
+        values = v
+        labels = l
+        invalidate()
+    }
 
     private val density = resources.displayMetrics.density
     private fun dp(v: Float) = v * density

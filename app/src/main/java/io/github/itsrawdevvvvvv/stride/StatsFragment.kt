@@ -53,8 +53,7 @@ class StatsFragment : Fragment(R.layout.fragment_stats) {
             for (v in steps) total += v
         }
 
-        bb.bars.values = steps
-        bb.bars.labels = labels
+        bb.bars.setData(steps, labels)
         bb.avgSteps.text = "${fmt(total / 7)} steps"
         bb.weekTotal.text = "${fmt(total)} steps"
         bb.weekWorkouts.text = "$workouts/7"
