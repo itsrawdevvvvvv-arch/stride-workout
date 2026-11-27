@@ -23,8 +23,34 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      # One repository secret holds the release key:  base64(keystore)|password|alias
+      # Without it the release APK falls back to the debug key (builds still work,
+      # but updates would need an uninstall).
+      - name: Unpack signing key
+        run: |
+          if [ -n "$SIGNING" ]; then
+            B64="${SIGNING%%|*}"
+            REST="${SIGNING#*|}"
+            PASS="${REST%%|*}"
+            ALIAS="${REST#*|}"
+            printf '%s' "$B64" | base64 -d > "$RUNNER_TEMP/stride.p12"
+            echo "STRIDE_KEYSTORE=$RUNNER_TEMP/stride.p12" >> "$GITHUB_ENV"
+            echo "STRIDE_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+            echo "STRIDE_KEY_ALIAS=$ALIAS" >> "$GITHUB_ENV"
+            echo "Signing with the Stride release key"
+          else
+            echo "No STRIDE_SIGNING secret - release APK will be debug-signed"
+          fi
+        env:
+          SIGNING: ${{ secrets.STRIDE_SIGNING }}
+
       - name: Build debug + release
         run: gradle assembleDebug assembleRelease --no-daemon --stacktrace
+
+      - name: Show signing certificate
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk | head -4
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4

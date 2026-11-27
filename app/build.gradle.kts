@@ -3,6 +3,11 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+val ksPath = System.getenv("STRIDE_KEYSTORE").orEmpty()
+val ksPass = System.getenv("STRIDE_KEYSTORE_PASSWORD").orEmpty()
+val ksAlias = System.getenv("STRIDE_KEY_ALIAS").orEmpty().ifEmpty { "stride" }
+val ksReady = ksPath.isNotEmpty() && ksPass.isNotEmpty() && file(ksPath).exists()
+
 android {
     namespace = "io.github.itsrawdevvvvvv.stride"
     compileSdk = 34
@@ -16,6 +21,17 @@ android {
         vectorDrawables { useSupportLibrary = true }
     }
 
+    signingConfigs {
+        if (ksReady) {
+            create("release") {
+                storeFile = file(ksPath)
+                storePassword = ksPass
+                keyAlias = ksAlias
+                keyPassword = ksPass
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
@@ -24,7 +40,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug")
+            // A stable key means every update installs over the previous build.
+            signingConfig = if (ksReady) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }
 
